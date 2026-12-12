@@ -1,4 +1,4 @@
-# Dinámicas Navideñas — Ajover Darnel 2026
+# Dinámicas Navideñas — Equipo de Calidad y SST 2026
 
 Proyecto independiente con 4 dinámicas interactivas diseñadas para la celebración de las novenas navideñas del **18 de diciembre de 2026**:
 

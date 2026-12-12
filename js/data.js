@@ -1,5 +1,5 @@
 /**
- * Banco completo de dinámicas navideñas para Ajover Darnel — 18 de diciembre de 2026.
+ * Banco completo de dinámicas navideñas del Equipo de Calidad y SST — 18 de diciembre de 2026.
  * 60 retos lindos, cálidos y respetuosos para "La Bolsita de Números" (1 al 60).
  */
 

@@ -1,8 +1,8 @@
 import { BAG_CHALLENGES, TRIVIA_QUESTIONS, QUICK_CHALLENGES } from './data.js';
 import { initRoulette } from './roulette.js';
 
-const USED_STORAGE_KEY = 'ajover_darnel_dinamicas_used_2026';
-const TRIVIA_STORAGE_KEY = 'ajover_darnel_trivia_state_2026';
+const USED_STORAGE_KEY = 'calidad_sst_dinamicas_used_2026';
+const TRIVIA_STORAGE_KEY = 'calidad_sst_trivia_state_2026';
 
 document.addEventListener('DOMContentLoaded', () => {
   const sound = initSoundEffects();
