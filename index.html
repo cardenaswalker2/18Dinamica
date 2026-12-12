@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#263E33" />
+  <meta name="description" content="Dinámicas Navideñas Ajover Darnel — 18 de diciembre de 2026. Bolsita de números, ruleta, trivia y retos." />
+  <title>Dinámicas Navideñas · Ajover Darnel 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263E33'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%23D8C19A'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <span class="topbar__star" aria-hidden="true">✦</span>
+        <div>
+          <p class="topbar__eyebrow">AJOVER DARNEL · 18 DE DICIEMBRE DE 2026</p>
+          <h1 class="topbar__title">Dinámicas de Navidad</h1>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button type="button" class="topbar-pill" id="snow-toggle" aria-pressed="true" title="Activar o pausar destellos navideños">
+          <span aria-hidden="true">❄</span>
+          <span id="snow-label">Destellos</span>
+        </button>
+        <button type="button" class="topbar-pill" id="fullscreen-toggle" aria-pressed="false" title="Pantalla completa para proyector o TV">
+          <span aria-hidden="true">⛶</span>
+          <span id="fullscreen-label">Proyector</span>
+        </button>
+        <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="true" title="Activar o silenciar sonidos de juego">
+          <span class="sound-pill__dot" aria-hidden="true"></span>
+          <span id="sound-label">Sonido activo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Selector de dinámicas -->
+  <nav class="mode-tabs" aria-label="Seleccionar dinámica">
+    <div class="mode-tabs__inner" role="tablist">
+      <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-tab="bolsita">
+        <span class="mode-tab__num">01</span>
+        <span>Bolsita de Números</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="ruleta">
+        <span class="mode-tab__num">02</span>
+        <span>Ruleta Navideña</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="trivia">
+        <span class="mode-tab__num">03</span>
+        <span>Trivia de Novenas</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="crono">
+        <span class="mode-tab__num">04</span>
+        <span>Reto en 30s</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="stage-container">
+
+    <!-- =========================================================
+         01. LA BOLSITA DE LOS NÚMEROS (1 AL 60)
+         ========================================================= -->
+    <section class="tab-panel is-active" id="panel-bolsita" role="tabpanel">
+      <div class="panel-header">
+        <span class="panel-kicker">Dinámica principal · Números del 1 al 60</span>
+        <h2 class="panel-title">La Bolsita de los Retos Navideños</h2>
+        <p class="panel-subtitle">
+          Saca tu número de la bolsita, escríbelo o tócalo aquí abajo y descubre el detalle o reto especial que te tocó compartir hoy.
+        </p>
+      </div>
+
+      <div class="bolsita-layout">
+        <!-- Entrada rápida + tarjeta revelada -->
+        <div class="bolsita-main">
+          <form class="number-form" id="number-form" autocomplete="off">
+            <label for="number-input" class="sr-only">Ingresa tu número del 1 al 60</label>
+            <input
+              type="number"
+              id="number-input"
+              class="number-input"
+              min="1"
+              max="60"
+              inputmode="numeric"
+              placeholder="Ej: 18"
+              required
+            />
+            <button type="submit" class="btn-gold">VER MI RETO</button>
+            <button type="button" class="btn-outline" id="btn-random-number" title="Elegir un número al azar">AL AZAR</button>
+          </form>
+          <p class="input-feedback" id="number-feedback" role="status" aria-live="polite"></p>
+
+          <!-- Tarjeta 3D del reto -->
+          <div class="challenge-stage" id="challenge-stage">
+            <article class="challenge-card" id="challenge-card" aria-live="polite">
+              <div class="challenge-card__frame">
+                <div class="challenge-card__top">
+                  <span class="challenge-badge" id="challenge-badge">Bolsita Navideña</span>
+                  <span class="challenge-number" id="challenge-number">#—</span>
+                </div>
+                <p class="challenge-text" id="challenge-text">
+                  Ingresa o selecciona el número que sacaste de la bolsita para descubrir tu reto navideño.
+                </p>
+                <p class="challenge-sign">Con cariño, Ajover Darnel</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tablero visual de números 1 al 60 -->
+        <aside class="board-card">
+          <div class="board-card__head">
+            <div>
+              <h3 class="board-card__title">Tablero de Números</h3>
+              <p class="board-card__meta"><span id="used-count">0</span> de 60 descubiertos</p>
+            </div>
+            <button type="button" class="btn-text" id="btn-reset-bag">Reiniciar</button>
+          </div>
+          <div class="recent-strip" id="recent-strip" hidden>
+            <span class="recent-strip__label">Últimos:</span>
+            <div class="recent-strip__list" id="recent-list"></div>
+          </div>
+          <div class="number-grid" id="number-grid" aria-label="Números del 1 al 60"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. LA RULETA NAVIDEÑA DE LA ALEGRÍA
+         ========================================================= -->
+    <section class="tab-panel" id="panel-ruleta" role="tabpanel" hidden>
+      <div class="panel-header">
+        <span class="panel-kicker">Dinámica grupal · Giro en vivo</span>
+        <h2 class="panel-title">La Ruleta de la Alegría</h2>
+        <p class="panel-subtitle">
+          Gira la ruleta en pantalla y comparte en grupo el momento que salga al detenerse.
+        </p>
+      </div>
+
+      <div class="roulette-layout">
+        <div class="roulette-wheel-wrap">
+          <div class="roulette-pointer" id="roulette-pointer" aria-hidden="true">▼</div>
+          <canvas id="roulette-canvas" width="460" height="460" aria-label="Ruleta navideña"></canvas>
+          <button type="button" class="roulette-center-btn" id="btn-spin-wheel">GIRAR</button>
+        </div>
+
+        <div class="roulette-result-box">
+          <article class="challenge-card is-revealed" id="roulette-result-card" aria-live="polite">
+            <div class="challenge-card__frame">
+              <div class="challenge-card__top">
+                <span class="challenge-badge" id="roulette-category">Listo para girar</span>
+                <span class="challenge-number" id="roulette-icon">✦</span>
+              </div>
+              <p class="challenge-text" id="roulette-result-text">
+                Pulsa «GIRAR» para descubrir el próximo reto o momento navideño.
+              </p>
+              <div class="roulette-actions">
+                <button type="button" class="btn-burgundy" id="btn-spin-again">GIRAR RULETA</button>
+              </div>
+              <label class="roulette-option">
+                <input type="checkbox" id="roulette-no-repeat" />
+                <span>Evitar repetir el mismo segmento seguido</span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. TRIVIA DE NOVENAS Y TRADICIONES
+         ========================================================= -->
+    <section class="tab-panel" id="panel-trivia" role="tabpanel" hidden>
+      <div class="panel-header">
+        <span class="panel-kicker">Por equipos o mesas</span>
+        <h2 class="panel-title">Trivia de Novenas y Tradiciones</h2>
+        <p class="panel-subtitle">
+          Pon a prueba qué tanto recuerdan sobre nuestras costumbres navideñas, canciones y momentos en familia.
+        </p>
+      </div>
+
+      <div class="trivia-box">
+        <div class="trivia-scoreboard">
+          <div class="score-pill">
+            <input type="text" class="score-team-input" id="team-a-name" value="Equipo A" maxlength="20" aria-label="Nombre del Equipo A" />
+            <strong id="score-a">0</strong>
+            <div class="score-actions">
+              <button type="button" data-team="a" data-delta="-1" aria-label="Restar punto Equipo A">−</button>
+              <button type="button" data-team="a" data-delta="1" aria-label="Sumar punto Equipo A">+</button>
+            </div>
+          </div>
+          <div class="score-pill">
+            <input type="text" class="score-team-input" id="team-b-name" value="Equipo B" maxlength="20" aria-label="Nombre del Equipo B" />
+            <strong id="score-b">0</strong>
+            <div class="score-actions">
+              <button type="button" data-team="b" data-delta="-1" aria-label="Restar punto Equipo B">−</button>
+              <button type="button" data-team="b" data-delta="1" aria-label="Sumar punto Equipo B">+</button>
+            </div>
+          </div>
+          <button type="button" class="btn-text score-reset-btn" id="btn-reset-scores">Reiniciar puntos</button>
+        </div>
+
+        <article class="challenge-card is-revealed trivia-card" aria-live="polite">
+          <div class="challenge-card__frame">
+            <div class="challenge-card__top">
+              <span class="challenge-badge" id="trivia-progress">Pregunta 1 de 15</span>
+              <span class="challenge-number">✦</span>
+            </div>
+            <p class="challenge-text" id="trivia-question"></p>
+            <div class="trivia-answer" id="trivia-answer" hidden>
+              <span class="trivia-answer__label">Respuesta:</span>
+              <p id="trivia-answer-text"></p>
+            </div>
+            <div class="trivia-controls">
+              <button type="button" class="btn-outline-dark" id="btn-prev-trivia">ANTERIOR</button>
+              <button type="button" class="btn-outline-dark" id="btn-show-answer">VER RESPUESTA</button>
+              <button type="button" class="btn-gold" id="btn-next-trivia">SIGUIENTE</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. RETO EN 30 SEGUNDOS (CRONÓMETRO)
+         ========================================================= -->
+    <section class="tab-panel" id="panel-crono" role="tabpanel" hidden>
+      <div class="panel-header">
+        <span class="panel-kicker">Agilidad y risas</span>
+        <h2 class="panel-title">Retos en 30 Segundos</h2>
+        <p class="panel-subtitle">
+          Saca un reto rápido, inicia el reloj dorado y compite antes de que suene la campana.
+        </p>
+      </div>
+
+      <div class="crono-layout">
+        <div class="timer-ring-wrap" id="timer-ring-wrap">
+          <svg class="timer-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="timer-svg__bg" cx="90" cy="90" r="78" />
+            <circle class="timer-svg__progress" id="timer-circle" cx="90" cy="90" r="78" />
+          </svg>
+          <div class="timer-value" id="timer-display">30</div>
+          <span class="timer-unit" id="timer-unit">segundos</span>
+        </div>
+
+        <article class="challenge-card is-revealed crono-card" id="crono-card" aria-live="polite">
+          <div class="challenge-card__frame">
+            <div class="challenge-card__top">
+              <span class="challenge-badge">Reto exprés</span>
+              <span class="challenge-number" id="crono-index">#1</span>
+            </div>
+            <p class="challenge-text" id="crono-text"></p>
+            <div class="trivia-controls">
+              <button type="button" class="btn-burgundy" id="btn-timer-toggle">INICIAR RELOJ</button>
+              <button type="button" class="btn-outline-dark" id="btn-next-crono">SIGUIENTE</button>
+              <button type="button" class="btn-gold" id="btn-random-crono">AL AZAR</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-note">
+    <p>Con mucho cariño, <strong>Ajover Darnel</strong> · Novenas Navideñas 2026</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
