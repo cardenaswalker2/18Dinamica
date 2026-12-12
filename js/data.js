@@ -5,7 +5,7 @@
 
 export const BAG_CHALLENGES = [
   { category: 'Conexión humana', text: 'Saluda con un abrazo sincero a una persona que no hayas conocido antes hoy.' },
-  { category: 'Alegría', text: 'Da 5 saltos con entusiasmo y di en voz alta: «¡Feliz Navidad Ajover Darnel!»' },
+  { category: 'Alegría', text: 'Da 5 saltos con entusiasmo y di en voz alta: «¡Feliz Navidad, equipo!»' },
   { category: 'Gratitud', text: 'Dile algo bonito o agradece de corazón a la persona que tienes a tu derecha.' },
   { category: 'Nostalgia', text: 'Cuéntanos en 10 segundos cuál era tu juguete o recuerdo favorito de Navidad cuando eras niño.' },
   { category: 'Número Dorado', golden: true, text: '¡Número dorado! Te ganaste un detalle especial del anfitrión. ¡Reclámalo con una sonrisa!' },
@@ -62,7 +62,7 @@ export const BAG_CHALLENGES = [
   { category: 'Conexión humana', text: 'Tómate una selfie rápida con alguien con quien no tengas fotos este año.' },
   { category: 'Gratitud', text: 'Nombra una persona del trabajo que te haya ayudado este año y agradécele.' },
   { category: 'Alegría', text: 'Lidera un conteo regresivo alegre: «¡3, 2, 1, Feliz Navidad!» con todos.' },
-  { category: 'Sueños 2027', text: 'Regala un deseo de paz y salud para todas las familias de Ajover Darnel.' },
+  { category: 'Sueños 2027', text: 'Regala un deseo de paz y salud para todas las familias de nuestros compañeros.' },
   { category: 'Cierre de Oro', golden: true, text: '¡Número 60! Todos te damos un aplauso enorme y brindamos simbólicamente por un 2027 lleno de esperanza.' }
 ];
 
@@ -91,7 +91,7 @@ export const TRIVIA_QUESTIONS = [
   { q: '¿En qué mes celebramos la llegada del Año Nuevo?', a: 'Enero (1 de enero).' },
   { q: 'En «Campana sobre campana», ¿qué se asoma a la ventana?', a: 'Verás al Niño en la cuna.' },
   { q: '¿Qué bebida caliente tradicional suele acompañar los buñuelos en diciembre?', a: 'Chocolate caliente o café.' },
-  { q: '¿Qué fecha especial celebra hoy Ajover Darnel con esta experiencia?', a: '18 de diciembre de 2026.' },
+  { q: '¿Qué fecha especial celebramos hoy con esta experiencia navideña?', a: '18 de diciembre de 2026.' },
   { q: '¿Qué año estamos a punto de recibir con nuevos sueños y esperanza?', a: 'El año 2027.' },
   { q: '¿Qué costumbre consiste en escribir deseos o propósitos para medianoche del 31?', a: 'Las 12 uvas (un deseo por cada campanada).' },
   { q: '¿Qué es lo más valioso que nos dejan estas fechas según nuestra carta?', a: 'Compartir, agradecer y valorar a las personas que amamos.' }
