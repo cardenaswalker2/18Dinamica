@@ -433,11 +433,8 @@ body {
   color: var(--color-forest);
 }
 
-.challenge-sign {
-  margin: 0;
-  font-family: var(--font-script);
-  font-size: 1.75rem;
-  color: var(--color-burgundy);
+.challenge-text:last-child {
+  margin-bottom: 0.35rem;
 }
 
 /* ==========================================================================
